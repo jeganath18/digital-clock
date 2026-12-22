@@ -1,0 +1,15 @@
+
+**/.git
+**/.github
+**/.env*
+**/.npmrc
+**/.ssh
+**/.aws
+**/*.pem
+**/*.key
+**/credentials.json
+**/service-account*.json
+**/node_modules
+**/vendor
+**/bin
+**/obj
