@@ -1,14 +1,6 @@
-# Use official Nginx image
-FROM nginx:alpine
+FROM nginxinc/nginx-unprivileged:stable-alpine
 
-# Remove default nginx static files
-RUN rm -rf /usr/share/nginx/html/*
+COPY ["index.html", "script.js", "style.css", "clock-history (1).svg", "LICENSE", "/usr/share/nginx/html/"]
 
-# Copy your static website files into nginx directory
-COPY . /usr/share/nginx/html
-
-# Expose port 80
-EXPOSE 80
-
-# Start nginx
-CMD ["nginx", "-g", "daemon off;"]
+USER 10001:10001
+EXPOSE 8080
